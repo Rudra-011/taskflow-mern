@@ -1,0 +1,99 @@
+.filter-toolbar {
+  display: grid;
+  grid-template-columns:
+    minmax(220px, 2fr)
+    repeat(3, minmax(120px, 1fr));
+
+  gap: 16px;
+  padding: 21px;
+  margin-bottom: 23px;
+
+  background: white;
+  border: 1px solid #e5e8ef;
+  border-radius: 14px;
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.filter-field label {
+  font-size: 13px;
+  font-weight: 650;
+  color: #48546a;
+}
+
+.filter-field input,
+.filter-field select {
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 12px;
+
+  border: 1px solid #dfe3ec;
+  border-radius: 8px;
+
+  background: white;
+  color: #172033;
+  font-size: 14px;
+}
+
+.filter-field input:focus,
+.filter-field select:focus {
+  outline: none;
+  border-color: #6454d8;
+  box-shadow: 0 0 0 3px rgba(100, 84, 216, 0.12);
+}
+
+.filter-field input::placeholder {
+  color: #9ba4b4;
+}
+
+.search-input-wrapper {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.search-input-wrapper > svg {
+  position: absolute;
+  left: 12px;
+  color: #8390a3;
+  pointer-events: none;
+}
+
+.search-input-wrapper input {
+  padding-left: 38px;
+}
+
+.filter-actions {
+  grid-column: 1 / -1;
+
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+@media (max-width: 1100px) {
+  .filter-toolbar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .filter-toolbar {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 16px;
+  }
+
+  .filter-actions {
+    flex-wrap: wrap;
+    justify-content: stretch;
+  }
+
+  .filter-actions > button {
+    flex: 1;
+  }
+}
