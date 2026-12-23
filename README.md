@@ -16,8 +16,8 @@ Work in progress.
 - [x] MongoDB Atlas integration
 - [x] Mongoose task model
 - [x] Backend health check API
-- [ ] Task CRUD APIs
-- [ ] Search and filtering
+- [x] Task CRUD APIs
+- [x] Search and filtering
 - [ ] React dashboard
 - [ ] Frontend-backend integration
 - [ ] Automated API testing
@@ -80,6 +80,33 @@ Mongoose validation checks.
 
 Additional activities and evidence will be documented
 as development progresses.
+## REST API Endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | /api/health | Backend health check |
+| POST | /api/tasks | Create a task |
+| GET | /api/tasks | List, search and filter tasks |
+| GET | /api/tasks/:id | Retrieve a task |
+| PATCH | /api/tasks/:id | Update a task |
+| DELETE | /api/tasks/:id | Delete a task |
+| GET | /api/tasks/stats | Dashboard statistics |
+| GET | /api/tasks/overdue | Retrieve overdue tasks |
+
+## Manual API Testing
+
+The backend was manually tested using Postman and
+MongoDB Atlas.
+
+- Task creation: HTTP 201
+- Task retrieval: HTTP 200
+- Task update: HTTP 200
+- Task deletion: HTTP 204
+- Invalid input: HTTP 400
+- Missing task: HTTP 404
+- Search and filtering: Passed
+- Dashboard statistics: Passed
+- Overdue task detection: Passed
 
 ## Known Limitations
 
