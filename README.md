@@ -96,7 +96,7 @@ MongoDB Atlas
 ```text
 TaskFlow/
 |
-|-- server/
+|-- backend/
 |   |-- src/
 |   |   |-- config/
 |   |   |   `-- db.js
@@ -157,7 +157,7 @@ cd taskflow-mern
 ### 2. Install backend dependencies
 
 ```bash
-cd server
+cd backend
 npm ci
 ```
 
@@ -286,7 +286,7 @@ Jest and Supertest.
 
 ### Run Tests
 
-From the server directory:
+From the backend directory:
 
 ```bash
 npm test -- --env=node
