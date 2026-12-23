@@ -37,11 +37,16 @@ export async function getOverdueTasks(signal) {
 
 export async function createTask(task) {
   const response = await api.post('/tasks', task);
+
   return response.data;
 }
 
 export async function updateTask(id, task) {
-  const response = await api.patch(`/tasks/${id}`, task);
+  const response = await api.patch(
+    `/tasks/${id}`,
+    task
+  );
+
   return response.data;
 }
 
@@ -49,11 +54,37 @@ export async function deleteTask(id) {
   await api.delete(`/tasks/${id}`);
 }
 
+// Safely extract API validation and connection errors.
 export function getApiError(error) {
-  return (
-    error.response?.data?.message ||
-    'Unable to connect to TaskFlow. Please try again.'
-  );
+  const data = error?.response?.data;
+
+  const message =
+    typeof data?.message === 'string'
+      ? data.message
+      : '';
+
+  const details = Array.isArray(data?.errors)
+    ? data.errors
+        .filter(
+          (item) =>
+            typeof item === 'string' && item.trim()
+        )
+        .join(' ')
+    : '';
+
+  if (message && details) {
+    return `${message}: ${details}`;
+  }
+
+  if (details) {
+    return details;
+  }
+
+  if (message) {
+    return message;
+  }
+
+  return 'Unable to connect to TaskFlow. Please try again.';
 }
 
 export default api;

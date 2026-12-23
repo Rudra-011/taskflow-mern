@@ -1,100 +1,150 @@
 # TaskFlow
 
-A full-stack task management application built using the MERN stack.
-
-## Project Overview
-
-TaskFlow helps users organize daily activities by managing tasks,
-priorities, deadlines and progress through a centralized task
-management application.
+TaskFlow is a full-stack task management application built
+using the MERN stack. It provides a centralized interface for
+organizing tasks, monitoring progress, managing priorities and
+tracking deadlines.
 
 ## Problem Statement
 
 Managing multiple tasks manually can lead to missed deadlines,
-poor prioritization and difficulty tracking progress.
+poor prioritization and difficulty monitoring progress.
 
-TaskFlow addresses this problem by providing structured task
-management, priority tracking, deadline monitoring, search,
-filtering and dashboard statistics.
+TaskFlow addresses these challenges through a structured,
+responsive task management application backed by persistent
+database storage.
 
-## Core Features
+## Features
 
-- Create, view, update and delete tasks.
+### Dashboard
+
+- Total task count.
+- To-do, in-progress and completed task statistics.
+- Overdue task monitoring.
+- Recent tasks.
+
+### Task Management
+
+- Create, view, edit and delete tasks.
 - Assign low, medium and high priorities.
-- Track todo, in-progress and completed tasks.
-- Set task deadlines.
-- Search and filter tasks.
-- Identify overdue tasks.
-- View dashboard statistics.
-- Validate user input.
-- Handle API errors appropriately.
-- Store tasks persistently using MongoDB Atlas.
+- Track to-do, in-progress and completed statuses.
+- Mark tasks as completed or reopen them.
+- Set optional deadlines.
+- Search tasks by title or description.
+- Filter by priority and status.
+- Sort tasks by creation date.
 
-A responsive React frontend is planned for the next development phase.
+### Dedicated Views
 
-## Development Status
+- Dashboard
+- All Tasks
+- Today's Tasks
+- Overdue Tasks
+- Completed Tasks
 
-Work in progress.
+### User Experience
 
-- [x] Project architecture and planning
-- [x] Backend initialization
-- [x] MongoDB Atlas integration
-- [x] Mongoose task model
-- [x] Backend health check API
-- [x] Task CRUD APIs
-- [x] Search and filtering
-- [x] Dashboard statistics API
-- [x] Overdue task detection
-- [x] Input validation and error handling
-- [x] Manual API testing
-- [x] Automated API testing
-- [x] Backend statistics optimization
-- [ ] React dashboard
-- [ ] Frontend-backend integration
-- [ ] Responsive UI design
-- [ ] End-to-end testing
-- [ ] Final documentation
+- Responsive desktop and mobile layouts.
+- Reusable task creation and editing modal.
+- Input validation.
+- Loading and empty states.
+- API error messages.
+- Confirmation before task deletion.
+
+## Screenshots
+
+### Dashboard
+
+![TaskFlow Dashboard](docs/screenshots/dashboard.png)
+
+### All Tasks
+
+![Task Management](docs/screenshots/tasks.png)
+
+### Task Form
+
+![Task Creation and Editing](docs/screenshots/task-form.png)
+
+### Mobile View
+
+![Mobile Interface](docs/screenshots/mobile.png)
 
 ## Technology Stack
 
 | Technology | Purpose |
 |------------|---------|
+| React | Frontend user interface |
+| Vite | Frontend development and build |
+| React Router | Client-side navigation |
+| Axios | API communication |
+| Lucide React | Interface icons |
+| CSS | Responsive styling |
+| Node.js | Backend runtime |
+| Express.js | REST API implementation |
 | MongoDB Atlas | Cloud database |
 | Mongoose | Database modeling |
-| Express.js | REST API development |
-| Node.js | Backend runtime |
-| React.js | Planned frontend |
 | Joi | Request validation |
 | Jest | Automated testing |
-| Supertest | HTTP API testing |
+| Supertest | API integration testing |
 | Postman | Manual API testing |
+| Oxlint | Frontend linting |
 | Git and GitHub | Version control |
-| Code0 | AI-assisted development |
+| Code0 | AI-assisted development and review |
 
-## Architecture
-
-The project follows a modular client-server architecture.
+## System Architecture
 
 ```text
-React Frontend (planned)
-          |
-          v
-Express REST API
-          |
-          v
-Controllers and Validation Middleware
-          |
-          v
+React Frontend
+      |
+      | HTTP / REST API / JSON
+      v
+Express.js Backend
+      |
+      v
+Routes and Validation Middleware
+      |
+      v
+Task Controllers
+      |
+      v
 Mongoose Models
-          |
-          v
+      |
+      v
 MongoDB Atlas
 ```
+
+The application uses a modular client-server architecture.
+Frontend presentation, backend business logic and data
+persistence are handled separately.
 
 ## Project Structure
 
 ```text
 TaskFlow/
+|
+|-- frontend/
+|   |-- public/
+|   |-- src/
+|   |   |-- api/
+|   |   |   `-- taskApi.js
+|   |   |-- components/
+|   |   |   |-- layout/
+|   |   |   |   `-- AppLayout.jsx
+|   |   |   |-- tasks/
+|   |   |       |-- TaskForm.jsx
+|   |   |       |-- TaskTable.jsx
+|   |   |       `-- TaskFilters.jsx
+|   |   |-- hooks/
+|   |   |   `-- useApiData.js
+|   |   |-- pages/
+|   |   |   |-- Dashboard.jsx
+|   |   |   `-- TasksPage.jsx
+|   |   |-- styles/
+|   |   |-- App.jsx
+|   |   |-- index.css
+|   |   `-- main.jsx
+|   |-- package.json
+|   `-- vite.config.js
 |
 |-- backend/
 |   |-- src/
@@ -110,12 +160,13 @@ TaskFlow/
 |   |   |   `-- taskRoutes.js
 |   |   |-- app.js
 |   |   `-- server.js
-|   |
 |   |-- tests/
 |   |   `-- taskApi.test.js
 |   |-- .env.example
-|   |-- package.json
-|   `-- package-lock.json
+|   `-- package.json
+|
+|-- docs/
+|   `-- screenshots/
 |
 |-- .gitignore
 `-- README.md
@@ -125,27 +176,28 @@ TaskFlow/
 
 | Field | Type | Description |
 |-------|------|-------------|
-| title | String | Required task title, maximum 120 characters |
-| description | String | Optional description, maximum 1000 characters |
+| title | String | Required; maximum 120 characters |
+| description | String | Optional; maximum 1000 characters |
 | priority | String | low, medium or high |
 | status | String | todo, in-progress or done |
-| deadline | Date | Optional task deadline |
+| deadline | Date | Optional deadline |
 | createdAt | Date | Automatic creation timestamp |
 | updatedAt | Date | Automatic update timestamp |
 
-Default priority: medium
+Default priority: `medium`
 
-Default status: todo
+Default status: `todo`
 
-## Prerequisites
+## Installation and Setup
 
-- Node.js
-- npm
+### Prerequisites
+
+- Node.js and npm
 - Git
 - MongoDB Atlas account
-- Visual Studio Code (recommended)
+- Modern web browser
 
-## Backend Installation and Setup
+The project was developed and tested using Node.js v26.15.1.
 
 ### 1. Clone the repository
 
@@ -161,15 +213,24 @@ cd backend
 npm ci
 ```
 
-### 3. Configure environment variables
+### 3. Configure MongoDB Atlas
 
-For Windows PowerShell:
+Create an application database named `taskflow` and a
+separate test database named `taskflow_test`.
+
+Configure database users with database-specific readWrite
+privileges and add your current public IP address to the
+Atlas IP Access List.
+
+Copy `.env.example` to `.env`.
+
+Windows PowerShell:
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-Open the .env file and configure the required values.
+Configure the environment variables:
 
 ```env
 PORT=5000
@@ -178,17 +239,7 @@ MONGO_URI=your_application_database_connection_string
 MONGO_TEST_URI=your_test_database_connection_string
 ```
 
-Use a MongoDB Atlas database named `taskflow` for the
-application and a separate database named `taskflow_test`
-for automated testing.
-
-Use separate database users with database-specific
-readWrite privileges.
-
-Add your current IP address to the MongoDB Atlas
-IP access list.
-
-Never commit actual credentials or the .env file.
+Never commit actual database credentials.
 
 ### 4. Start the backend
 
@@ -196,95 +247,91 @@ Never commit actual credentials or the .env file.
 npm start
 ```
 
-For development with automatic restarts:
-
-```bash
-npm run dev
-```
-
-The backend runs at:
+Backend URL:
 
 ```text
 http://127.0.0.1:5000
 ```
 
-### 5. Verify the health endpoint
-
-Open the following URL:
+Health endpoint:
 
 ```text
 http://127.0.0.1:5000/api/health
 ```
 
-Expected response when the database is connected:
+### 5. Start the frontend
 
-```json
-{
-  "message": "TaskFlow API is running",
-  "database": "Connected"
-}
+Open a new terminal from the project root:
+
+```bash
+cd frontend
+npm ci
+npm run dev -- --host localhost --port 5173 --strictPort
 ```
+
+Frontend URL:
+
+```text
+http://localhost:5173
+```
+
+The frontend uses `http://127.0.0.1:5000/api`
+as its default API URL.
+
+An alternative API URL can be configured through the
+optional `VITE_API_URL` environment variable.
+
+Both frontend and backend must be running.
 
 ## REST API Endpoints
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| GET | /api/health | Backend health check |
+| GET | /api/health | API and database health |
+| GET | /api/tasks | Retrieve, search and filter tasks |
 | POST | /api/tasks | Create a task |
-| GET | /api/tasks | List, search and filter tasks |
-| GET | /api/tasks/:id | Retrieve a task |
+| GET | /api/tasks/:id | Retrieve a specific task |
 | PATCH | /api/tasks/:id | Update a task |
 | DELETE | /api/tasks/:id | Delete a task |
 | GET | /api/tasks/stats | Dashboard statistics |
 | GET | /api/tasks/overdue | Retrieve overdue tasks |
 
-### Supported Task Query Parameters
+### Supported Query Parameters
 
-| Parameter | Supported Values |
-|-----------|------------------|
-| search | Task title or description |
-| priority | low, medium, high |
-| status | todo, in-progress, done |
-| sort | newest, oldest |
+| Parameter | Description |
+|-----------|-------------|
+| search | Search task title and description |
+| priority | Filter by low, medium or high |
+| status | Filter by todo, in-progress or done |
+| sort | newest or oldest |
 
-### Example Task Creation Request
+### Example Task Creation
 
+Request:
+
+```http
 POST /api/tasks
+Content-Type: application/json
+```
 
 ```json
 {
-  "title": "Complete MERN project",
-  "description": "Implement and test TaskFlow",
+  "title": "Complete TaskFlow project",
+  "description": "Finish development and testing",
   "priority": "high",
   "status": "todo",
-  "deadline": "2026-12-30T10:00:00.000Z"
+  "deadline": null
 }
 ```
 
-## Manual API Testing
+A successful creation returns HTTP 201.
 
-The backend was manually tested using Postman and
-MongoDB Atlas.
+## Testing and Verification
 
-| Test | Result |
-|------|--------|
-| Backend health check | Passed |
-| Task creation | HTTP 201 |
-| Task retrieval | HTTP 200 |
-| Task update | HTTP 200 |
-| Task deletion | HTTP 204 |
-| Invalid input | HTTP 400 |
-| Missing task | HTTP 404 |
-| Search and filtering | Passed |
-| Dashboard statistics | Passed |
-| Overdue task detection | Passed |
+### Automated API Testing
 
-## Automated API Testing
-
-Automated API integration tests were implemented using
+The backend includes automated integration tests using
 Jest and Supertest.
-
-### Run Tests
 
 From the backend directory:
 
@@ -292,150 +339,231 @@ From the backend directory:
 npm test -- --env=node
 ```
 
-The tests require a separate, initially empty
-`taskflow_test` database.
-
-### Test Results
-
-| Test Case | Result |
-|-----------|--------|
+| Automated Test | Result |
+|----------------|--------|
 | API health response | Passed |
 | Task CRUD lifecycle | Passed |
 | Search and priority filtering | Passed |
-| Statistics and overdue tasks | Passed |
-| Input validation and error handling | Passed |
+| Dashboard statistics and overdue tasks | Passed |
+| Validation and error handling | Passed |
 
-Verified result on 23 December 2026:
+Verified execution on 23 December 2026:
 
 ```text
 Test Suites: 1 passed, 1 total
 Tests:       5 passed, 5 total
-Time:        5.754 s
+Time:        7.228 s
 ```
 
 ### Test Database Safety
 
-- Automated tests use MONGO_TEST_URI exclusively.
-- Tests reject the application database URI.
-- The connected database name is verified.
-- Every test run generates a unique record identifier.
-- Cleanup removes only records created by that test run.
-- Tests refuse to run against a non-empty test database.
-- Database connections are closed after execution.
+- Tests use MONGO_TEST_URI exclusively.
+- The application and test database URIs must differ.
+- Tests verify the connected database name.
+- The dedicated test database must initially be empty.
+- Each test run creates uniquely identified records.
+- Cleanup removes only records belonging to the test run.
 
-## Backend Optimization and Debugging
+### Frontend Build and Linting
 
-During automated testing, intermittent MongoDB Atlas
-TLS connection errors were encountered.
+From the frontend directory:
 
-An independent connection check confirmed successful
-access to the dedicated test database.
+```bash
+npm run build
+npm run lint --if-present
+```
 
-The original dashboard statistics implementation used
-five concurrent countDocuments queries.
+Verified development results:
 
-It was refactored to use a single MongoDB aggregation
-pipeline.
+- Production build successful.
+- Zero lint warnings.
+- Zero lint errors.
 
-| Metric | Before | After |
-|--------|--------|-------|
-| Statistics database queries | 5 | 1 |
-| Query approach | Multiple count queries | Aggregation |
-| API response format | Existing | Preserved |
+### Manual Testing
 
-The full automated test suite passed after refactoring.
+The following workflows were verified during development:
 
-The underlying intermittent TLS issue has not been
-confirmed to be permanently resolved.
+- Task creation.
+- Task editing.
+- Task deletion.
+- Task completion and reopening.
+- Data persistence after browser refresh.
+- Dashboard statistics.
+- Search and filtering.
+- Sorting.
+- Input validation.
+- Connection error handling.
+- Responsive mobile and desktop layouts.
 
 ## Security and Error Handling
 
-- Environment-based credential management.
-- Git exclusion of sensitive environment files.
-- Separate application and test database users.
-- Joi request validation.
-- Mongoose schema validation.
-- MongoDB ObjectId validation.
-- Escaped regular expressions for task searches.
-- Appropriate HTTP status codes.
-- Centralized Express error handling.
-- Local-only backend configuration.
+- Credentials are stored in environment variables.
+- Sensitive environment files are excluded from Git.
+- Separate application and test databases are used.
+- Database access is restricted through Atlas permissions.
+- Joi validates incoming API requests.
+- Mongoose validates stored documents.
+- MongoDB ObjectIds are validated.
+- Search regular expressions are escaped.
+- API errors use appropriate HTTP status codes.
+- Frontend errors are displayed without crashing the UI.
+
+## Technical Challenges and Solutions
+
+### MongoDB Atlas Connectivity
+
+Intermittent TLS and server selection errors occurred during
+development and integration testing.
+
+The issue was investigated using independent connection
+checks, Atlas network access verification and network
+diagnostics.
+
+An explicit IPv4 connection was successfully verified and
+applied to the Mongoose connection configuration.
+
+The backend subsequently connected to Atlas and passed
+all five automated API tests.
+
+### Dashboard Optimization
+
+The original statistics implementation used five separate
+database count queries.
+
+It was refactored into one MongoDB aggregation pipeline
+while preserving the API response format.
+
+### Test Isolation
+
+A dedicated test database and uniquely identified test records
+were used to prevent automated testing from modifying
+application data.
+
+### Frontend Error Handling
+
+API error handling was centralized, including support for
+backend validation details and unexpected error values.
 
 ## AI-Assisted Development - Code0
 
-### Activity 1: Application Architecture
+Code0 was used for focused development and code review.
+Generated output was reviewed independently and tested
+before being integrated into the application.
 
-**AI assistance:**
+### Activity 1 - Application Architecture
 
-Used Code0 to plan the MERN application architecture,
-project structure, database design and REST API endpoints.
+**Assistance:**
 
-**Independent verification:**
-
-Reviewed the proposed architecture and added requirements
-for credential protection and test database isolation.
-
-**Outcome:**
-
-Established a modular and maintainable development plan.
-
-### Activity 2: Mongoose Schema Development
-
-**AI assistance:**
-
-Used Code0 to develop the Task model with field validation,
-priority, status, deadlines and automatic timestamps.
+Generated a proposed MERN architecture, folder structure,
+database schema and REST API development plan.
 
 **Independent verification:**
 
-Executed Mongoose validation checks using Node.js.
-
-Verified default values and rejection of invalid titles
-and priorities.
+Reviewed the plan and added credential protection and
+database isolation requirements.
 
 **Outcome:**
 
-Established a working task data model with validation.
+Established a modular, maintainable application architecture.
 
-### Activity 3: Automated API Test Development
+### Activity 2 - Database Schema Development
 
-**AI assistance:**
+**Assistance:**
 
-Used Code0 to generate automated API tests with Jest,
-Supertest and isolated test database safeguards.
+Generated the Mongoose Task model.
 
 **Independent verification:**
 
-Reviewed the generated code, corrected environment loading,
-improved test isolation and added timeout handling.
-
-Investigated MongoDB connection errors and refactored the
-statistics controller to use a single aggregation query.
-
-The corrections and refactoring were performed separately
-from the original Code0 generation.
+Tested default values, required fields and invalid priority
+values using Node.js and Mongoose validation.
 
 **Outcome:**
 
-Successfully executed all five automated API tests.
+Implemented and verified the task data model.
 
-Further Code0 activities and evidence will be documented
-as development progresses.
+### Activity 3 - Automated API Test Development
+
+**Assistance:**
+
+Generated Jest and Supertest integration tests.
+
+**Independent verification:**
+
+Reviewed test isolation, corrected environment loading and
+cleanup behaviour, and executed the test suite.
+
+Investigated connection errors and independently refactored
+the dashboard statistics controller.
+
+**Outcome:**
+
+Five automated backend tests successfully passed.
+
+### Activity 4 - React Component Development
+
+**Assistance:**
+
+Generated a reusable task creation and editing form.
+
+**Independent verification:**
+
+Reviewed field validation, deadline conversion, asynchronous
+saving and accessibility.
+
+Refined the original component and integrated it with the
+existing React pages and REST API service.
+
+**Outcome:**
+
+Verified working task creation, editing, deletion,
+completion and reopening through the frontend.
+
+### Activity 5 - Focused Code Quality Review
+
+**Assistance:**
+
+Reviewed the frontend API service, data-fetching hook,
+task page and task form.
+
+**Independent verification:**
+
+Reviewed the suggested issues and centralized API error
+handling to preserve validation details and safely handle
+unexpected error values.
+
+The potential redundant filter-request issue was considered
+separately. The existing loading and cancellation behaviour
+was retained rather than making an unverified change.
+
+**Outcome:**
+
+Implemented targeted error-handling improvements without
+unnecessarily changing working request behaviour.
 
 ## Known Limitations
 
-- Currently designed for single-user local development.
+- The application is designed for single-user use.
 - User authentication is not implemented.
-- React frontend development is pending.
-- Cloud deployment is not implemented.
-- Automated integration tests require Atlas connectivity.
-- Intermittent Atlas connection failures may require troubleshooting.
+- The application is intended for local execution with a
+  cloud-hosted MongoDB database.
+- Atlas connectivity depends on network availability and
+  IP access configuration.
+- Navigation and task tables may require horizontal
+  scrolling on narrow mobile screens.
+- The unauthenticated backend is not intended for public
+  deployment.
 
-The current unauthenticated backend is not intended
-for public deployment.
+## Future Improvements
+
+- User authentication.
+- Multi-user task management.
+- Task categories and labels.
+- Deadline notifications.
+- Pagination.
+- Cloud deployment.
 
 ## Author
 
-Rudra Bhuyan
+**Rudra Bhuyan**
 
 GitHub: https://github.com/Rudra-011

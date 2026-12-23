@@ -118,13 +118,7 @@ export default function TaskForm({
           : null,
       });
     } catch (error) {
-      const details = error.response?.data?.errors;
-
-      setSaveError(
-        Array.isArray(details) && details.length
-          ? details.join(' ')
-          : getApiError(error)
-      );
+      setSaveError(getApiError(error));
     } finally {
       setSaving(false);
     }
@@ -232,7 +226,6 @@ export default function TaskForm({
         </div>
 
         <div className="form-grid">
-
           <div className="form-field">
             <label htmlFor="task-priority">
               Priority
@@ -252,7 +245,9 @@ export default function TaskForm({
           </div>
 
           <div className="form-field">
-            <label htmlFor="task-status">Status</label>
+            <label htmlFor="task-status">
+              Status
+            </label>
 
             <select
               id="task-status"
@@ -272,7 +267,6 @@ export default function TaskForm({
               </option>
             </select>
           </div>
-
         </div>
 
         <div className="form-field">
